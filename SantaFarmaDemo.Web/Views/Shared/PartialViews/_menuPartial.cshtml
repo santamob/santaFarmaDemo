@@ -1,0 +1,39 @@
+﻿@using SantaFarmaDemo.Web.Consts
+@{
+    string companyName = configuration.GetSection("CompanySettings").GetSection("CompanyName").Value;
+}
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+    @*     <div class="app-brand demo ">
+        <a href="/" class="app-brand-link">
+            <span class="app-brand-text demo menu-text fw-bolder ms-2"><img src="~/sneat/assets/img/logos/kurumsal_logo.png" width="200px"></span>
+        </a>
+        <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+        </a>
+    </div>
+ *@   
+    @* <div class="menu-inner-shadow"></div> *@
+    <img src="~/sneat/assets/img/logos/kurumsal_logo.png" style="display: block; margin: 20px auto; width: 150px; height: auto;" />
+    <ul class="menu-inner py-1">
+        <!-- Dashboard -->
+        <li class="menu-item active mt-2">
+            <a asp-controller="Home" asp-action="Index" class="menu-link">
+                <i class="menu-icon tf-icons bx bxs-dashboard"></i>
+                <div data-i18n="Analytics">Dashboard</div>
+            </a>
+        </li>
+        @if (User.IsInRole(RoleConsts.Admin))
+        {
+            <!--UserManagement -->
+            <li class="menu-header small text-uppercase">
+                <span class="menu-header-text">@localization.GetKey("UserManagement")</span>
+            </li>
+            <li class="menu-item">
+                <a asp-controller="User" asp-action="Index" class="menu-link">
+                    <i class="menu-icon tf-icons bx bxs-user-account"></i>
+                    <div data-i18n="Basic">@localization.GetKey("User")</div>
+                </a>
+            </li>
+        }
+    </ul>
+</aside>
