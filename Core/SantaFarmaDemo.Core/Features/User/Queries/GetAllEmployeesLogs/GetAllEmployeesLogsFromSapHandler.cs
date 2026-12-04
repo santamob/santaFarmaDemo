@@ -12,9 +12,8 @@ namespace SantaFarmaDemo.Core.Application.Features.User.Queries.GetAllEmployeesL
     public class GetAllEmployeesLogsFromSapHandler(
         IUnitOfWork<ISAPDbContext> unitOfWork,
         IMapper mapper,
-        IHttpContextAccessor httpContextAccessor,
         ILogger<GetAllEmployeesLogsFromSapHandler> logger) :
-        BaseHandler<ISAPDbContext, GetAllEmployeesLogsFromSapHandler>(unitOfWork, mapper, httpContextAccessor, logger),
+        BaseHandler<ISAPDbContext, GetAllEmployeesLogsFromSapHandler>(unitOfWork, mapper, logger),
         IRequestHandler<GetAllEmployeesLogsFromSapRequest, IList<GetAllEmployeesLogsFromSapResponse>>
     {
         public async Task<IList<GetAllEmployeesLogsFromSapResponse>> Handle(

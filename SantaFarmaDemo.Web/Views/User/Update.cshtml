@@ -1,4 +1,4 @@
-﻿@using SantaFarmaDemo.Core.Application.DTOs.User
+﻿@using SantaFarmaDemo.Core.Application.Features.User.Dtos
 @model UserUpdateDto
 @{
     string PlaseEnterContent = localization.GetKey("PlaseEnterContent").Value;
@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="card mb-4">
-                <form asp-controller="User" asp-action="Update" method="post" enctype="multipart/form-data" onsubmit="return handleFormSubmit(event)">
+                <form asp-controller="User" asp-action="Update" method="post" enctype="multipart/form-data" onsubmit="return handleFormSubmi(event)">
                     <div asp-validation-summary="All" style="color:red"></div>
                     <input type="hidden" asp-for="Id" />
                     <div class="card-body">

@@ -1,5 +1,5 @@
 ﻿using SantaFarma.Architecture.Core.Domain.Entities;
-using SantaFarmaDemo.Core.Application.DTOs.User;
+using SantaFarmaDemo.Core.Application.Features.User.Dtos;
 using SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeByEmail;
 
 namespace SantaFarmaDemo.Core.Application.Interfaces.Authentication

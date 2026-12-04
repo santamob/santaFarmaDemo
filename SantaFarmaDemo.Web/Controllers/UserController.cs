@@ -5,9 +5,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NToastNotify;
+using SantaFarma.Architecture.Core.Application.Interfaces.RedisCache;
 using SantaFarma.Architecture.Core.Domain.Entities;
-using SantaFarmaDemo.Core.Application.DTOs.User;
-using SantaFarmaDemo.Core.Application.Features.Auth.Command.Register;
+using SantaFarmaDemo.Core.Application.Features.User.Commands.CreateUser;
+using SantaFarmaDemo.Core.Application.Features.User.Commands.UpdateUser;
+using SantaFarmaDemo.Core.Application.Features.User.Commands.UpdateUserStatu;
+using SantaFarmaDemo.Core.Application.Features.User.Dtos;
 using SantaFarmaDemo.Core.Application.Features.User.Queries.GetAllUserWithRole;
 using SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeByEmail;
 using SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeByUserId;
@@ -24,7 +27,8 @@ namespace SantaFarmaDemo.Web.Controllers
         public async Task<IActionResult> Index()
         {
             var response = await mediator.Send(new GetAllUsersWithRoleRequest());
-            return View(response);
+            var map = mapper.Map<List<UserDto>>(response);
+            return View(map);
         }
         [HttpGet]
         [Authorize(Roles = $"{RoleConsts.Admin}")]
@@ -32,15 +36,14 @@ namespace SantaFarmaDemo.Web.Controllers
         public async Task<IActionResult> Add()
         {
             var roles = await roleManager.Roles.ToListAsync();
-            return View(new UserAddDto { Roles = roles });
+            return View(new UserCreateDto { Roles = roles });
         }
         [HttpPost]
         [Authorize(Roles = $"{RoleConsts.Admin}")]
 
-        public async Task<IActionResult> Add(UserAddDto userAddDto)
+        public async Task<IActionResult> Add(UserCreateDto userAddDto)
         {
-            ModelState.Clear();
-            var request = mapper.Map<RegisterCommandRequest>(userAddDto);
+            var request = mapper.Map<CreateUserCommandRequest>(userAddDto);
             var roles = await roleManager.Roles.ToListAsync();
 
             var result = await mediator.Send(request);
@@ -53,8 +56,7 @@ namespace SantaFarmaDemo.Web.Controllers
             {
                 foreach (var error in result.Errors)
                     ModelState.AddModelError("", error);
-                return View(new UserAddDto { Roles = roles, SelectedRoles = userAddDto.SelectedRoles });
-
+                return View(new UserCreateDto { Roles = roles, SelectedRoles = userAddDto.SelectedRoles });
             }
         }
         [HttpGet]
@@ -73,8 +75,51 @@ namespace SantaFarmaDemo.Web.Controllers
             return View(map);
         }
         [HttpPost]
+        [Authorize(Roles = $"{RoleConsts.Admin}")]
+
+        public async Task<IActionResult> Update(UserUpdateDto userUpdateDto)
+        {
+            var request = mapper.Map<UpdateUserCommandRequest>(userUpdateDto);
+            var roles = await roleManager.Roles.ToListAsync();
+
+            var result = await mediator.Send(request);
+            if (result.Success)
+            {
+                toastNotification.AddSuccessToastMessage(languageService.GetKey("SuccessProcess").Value, new ToastrOptions { Title = languageService.GetKey("Success").Value });
+                return RedirectToAction("Index", "User");
+            }
+            else
+            {
+                foreach (var error in result.Errors)
+                    ModelState.AddModelError("", error);
+                return View(new UserCreateDto { Roles = roles, SelectedRoles = userUpdateDto.SelectedRoles });
+            }
+        }
+        public async Task<IActionResult> UpdateStatu(Guid id, bool isActive)
+        {
+            try
+            {
+                var result = await mediator.Send(new UpdateUserStatuCommandRequest(UserId: id, IsActive: isActive));
+                if (result.Success)
+                {
+                    toastNotification.AddSuccessToastMessage(languageService.GetKey("SuccessProcess").Value, new ToastrOptions { Title = languageService.GetKey("Success").Value });
+                }
+                else
+                {
+                    toastNotification.AddErrorToastMessage(languageService.GetKey("ErrorProcess").Value, new ToastrOptions { Title = languageService.GetKey("Error").Value });
+                }
+                return RedirectToAction("Index", "User");
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+        [HttpPost]
+        [Authorize(Roles = $"{RoleConsts.Admin}")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> GetEmployee([FromBody] UserAddDto query)
+        public async Task<IActionResult> GetEmployee([FromBody] UserCreateDto query)
         {
             if (string.IsNullOrEmpty(query.Email))
             {

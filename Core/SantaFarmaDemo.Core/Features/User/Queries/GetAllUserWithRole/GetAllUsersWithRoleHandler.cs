@@ -19,7 +19,7 @@ namespace SantaFarmaDemo.Core.Application.Features.User.Queries.GetAllUserWithRo
         IMapper mapper,
         IHttpContextAccessor httpContextAccessor,
         ILogger<GetAllUsersWithRoleHandler> logger) :
-        BaseHandler<IAppDbContext, GetAllUsersWithRoleHandler>(unitOfWork, mapper, httpContextAccessor, logger),
+        BaseHandler<IAppDbContext, GetAllUsersWithRoleHandler>(unitOfWork, mapper, logger),
         IRequestHandler<GetAllUsersWithRoleRequest, IList<GetAllUsersWithRoleResponse>>
     {
         public async Task<IList<GetAllUsersWithRoleResponse>> Handle(
@@ -60,6 +60,7 @@ namespace SantaFarmaDemo.Core.Application.Features.User.Queries.GetAllUserWithRo
                         user.Unit = sapEmployeeLog.Orgtx ?? "";
                         user.IdentificationNumber = sapEmployeeLog.Merni ?? "";
                         user.LockoutEnabled = true;
+                        user.IsActive = false;
                     }
                 }
 

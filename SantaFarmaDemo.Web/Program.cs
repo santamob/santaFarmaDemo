@@ -31,7 +31,6 @@ builder.Services.AddAuthentication(options =>
 .AddIdentityCookies();
 builder.Services.AddBaseInfrastructure(builder.Configuration);
 builder.Services.AddBaseApplication(new[] { applicationAssembly });
-builder.Services.AddHttpContextAccessor();
 
 //Localizer
 builder.Services.AddSingleton<LanguageService>();

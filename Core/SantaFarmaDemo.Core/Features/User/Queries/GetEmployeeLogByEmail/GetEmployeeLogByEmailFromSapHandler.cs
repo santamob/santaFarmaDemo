@@ -16,9 +16,8 @@ namespace SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeLogBy
         public GetEmployeeLogByEmailFromSapHandler(
             IUnitOfWork<ISAPDbContext> unitOfWork,
             IMapper mapper,
-            IHttpContextAccessor httpContextAccessor,
             ILogger<GetEmployeeLogByEmailFromSapHandler> logger)
-            : base(unitOfWork, mapper, httpContextAccessor, logger)
+            : base(unitOfWork, mapper, logger)
         {
         }
 

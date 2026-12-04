@@ -53,7 +53,7 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                         new
                         {
                             Id = new Guid("55929733-870b-4895-b62b-b9249fa86a06"),
-                            ConcurrencyStamp = "a402bce3-0369-4604-bdcc-0c8a8d2b5613",
+                            ConcurrencyStamp = "f178743c-827b-47be-b3e8-032fdb2a137a",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         });
@@ -92,6 +92,12 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<Guid?>("AppUserCreatedId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AppUserModifiedId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
@@ -100,7 +106,6 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("CreatedIp")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -122,6 +127,12 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
 
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ModifiedIp")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
@@ -155,6 +166,10 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AppUserCreatedId");
+
+                    b.HasIndex("AppUserModifiedId");
+
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
 
@@ -170,8 +185,8 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                         {
                             Id = new Guid("037ffd4d-e033-4220-b044-c4c6eddad883"),
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "7297ed14-6b62-4636-b22b-77a2bef6d7b2",
-                            CreatedDate = new DateTime(2025, 4, 21, 11, 52, 54, 351, DateTimeKind.Local).AddTicks(6276),
+                            ConcurrencyStamp = "8993f624-1e86-4f30-9e5f-0a5276e3257b",
+                            CreatedDate = new DateTime(2025, 4, 30, 10, 39, 51, 343, DateTimeKind.Local).AddTicks(6816),
                             CreatedIp = "::1",
                             Email = "atazegul@santafarma.com.tr",
                             EmailConfirmed = true,
@@ -180,11 +195,11 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ATAZEGUL@SANTAFARMA.COM.TR",
                             NormalizedUserName = "ATAZEGUL@SANTAFARMA.COM.TR",
-                            PasswordHash = "AQAAAAIAAYagAAAAEF5RtqH+fJKmVDZRdXXcl+ALFRkHQveU1Knb+Q4avMGiMJs9RLvyq6y9xKIQxxbVeQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEN/iA9Fp3nMXk+j4dwWYb8t3wbJ2z9+raRv8SUWKxvRJMNosbzf+eRRZy2v7RNcbWg==",
                             PhoneNumber = "",
                             PhoneNumberConfirmed = true,
                             RegistrationNumber = 103100,
-                            SecurityStamp = "000bc88b-9263-4c64-b110-df39a3fc06d0",
+                            SecurityStamp = "bdc6d720-6c1f-484e-b09a-21926ce74ec9",
                             TwoFactorEnabled = false,
                             UserName = "atazegul@santafarma.com.tr"
                         });
@@ -283,6 +298,23 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("SantaFarma.Architecture.Core.Domain.Entities.AppUser", b =>
+                {
+                    b.HasOne("SantaFarma.Architecture.Core.Domain.Entities.AppUser", "AppUserCreated")
+                        .WithMany()
+                        .HasForeignKey("AppUserCreatedId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("SantaFarma.Architecture.Core.Domain.Entities.AppUser", "AppUserModified")
+                        .WithMany()
+                        .HasForeignKey("AppUserModifiedId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("AppUserCreated");
+
+                    b.Navigation("AppUserModified");
                 });
 
             modelBuilder.Entity("SantaFarma.Architecture.Core.Domain.Entities.AppUserClaim", b =>

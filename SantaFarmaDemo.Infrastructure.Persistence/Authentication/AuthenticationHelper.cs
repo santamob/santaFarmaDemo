@@ -1,10 +1,9 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using SantaFarma.Architecture.Core.Domain.Entities;
-using SantaFarmaDemo.Core.Application.DTOs.User;
-using SantaFarmaDemo.Core.Application.Features.Auth.Command.Register;
+using SantaFarmaDemo.Core.Application.Features.User.Commands.CreateUser;
+using SantaFarmaDemo.Core.Application.Features.User.Dtos;
 using SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeByEmail;
 using SantaFarmaDemo.Core.Application.Interfaces.Authentication;
 
@@ -21,15 +20,14 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Authentication
         {
             var defaultPassword = configuration.GetValue<string>("ProjectSettings:DefaultPassword") ?? "Sf12345**!";
 
-            var registerCommandRequest = new RegisterCommandRequest
-            {
-                RegistrationNumber = sapUser.Pernr,
-                Email = email,
-                Password = defaultPassword,
-                IsLDAP = true,
-                LockoutEnabled = true
-            };
-            await mediator.Send(registerCommandRequest);
+            var createUserCommandRequest = new CreateUserCommandRequest(
+                Email: email,
+                Password: defaultPassword,
+                SelectedRoles: null,
+                IsLDAP: true
+            );
+
+            await mediator.Send(createUserCommandRequest);
         }
 
         public async Task<bool> SignInWithPasswordAsync(AppUser user, UserLoginDto dto)

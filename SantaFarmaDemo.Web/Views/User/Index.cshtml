@@ -1,5 +1,5 @@
-﻿@using SantaFarmaDemo.Core.Application.Features.User.Queries.GetAllUserWithRole
-@model List<GetAllUsersWithRoleResponse>
+﻿@using SantaFarmaDemo.Core.Application.Features.User.Dtos
+@model List<UserDto>
 @{
     string localizationUpdate = @localization.GetKey("Update").Value;
     string localizationEnable = @localization.GetKey("Enable").Value;
@@ -39,18 +39,20 @@
             <tbody class="table-border-bottom-0">
                 @foreach (var user in Model)
                 {
-                    string statu = user.LockoutEnabled ? @localizationPassive : @localizationActive;
-                    string statuClass = user.LockoutEnabled ? "warning" : "success";
-                    string statuUpdateButton = user.LockoutEnabled ? localizationEnable : localizationDisable;
-                    string statuUpdateClass = user.LockoutEnabled ? "user-plus" : "user-minus";
+                    string statu = user.IsActive ? localizationActive : @localizationPassive;
+                    string statuClass = user.IsActive ? "success" : "warning";
+                    string statuUpdateButton = user.IsActive ? localizationDisable : localizationEnable;
+                    string statuUpdateClass = user.IsActive ? "user-minus" : "user-plus";
+                    bool toggledStatus = !user.IsActive;
 
-                    <tr name="@user.Id">
+
+                    <tr data-id="@user.Id">
                         <td>
                             <div class="dropdown">
                                 <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="bx bx-dots-vertical-rounded"></i></button>
                                 <div class="dropdown-menu">
                                     <a class="dropdown-item" asp-controller="User" asp-action="Update" asp-route-id="@user.Id"><i class="bx bx-edit-alt me-1"></i> @localizationUpdate</a>
-                                    <a class="dropdown-item" asp-controller="User" asp-action="UpdateStatu" asp-route-id="@user.Id"><i class="bx bx-@statuUpdateClass me-1"></i> @statuUpdateButton</a>
+                                    <a class="dropdown-item" asp-controller="User" asp-action="UpdateStatu" asp-route-id="@user.Id" asp-route-isActive="@toggledStatus"><i class="bx bx-@statuUpdateClass me-1"></i> @statuUpdateButton</a>
                                 </div>
                             </div>
                         </td>

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using SantaFarma.Architecture.Core.Domain.Entities;
-using SantaFarmaDemo.Core.Application.DTOs.User;
+using SantaFarmaDemo.Core.Application.Features.User.Dtos;
 using SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeByEmail;
 
 namespace SantaFarmaDemo.Web.ViewComponents

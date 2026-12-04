@@ -9,7 +9,7 @@ using SantaFarmaDemo.Core.Application.Interfaces.Context;
 
 namespace SantaFarmaDemo.Core.Application.Features.User.Queries.GetUserRolesById
 {
-    public class GetUserRolesByIdHandler(IUnitOfWork<IAppDbContext> unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor, ILogger<GetUserRolesByIdHandler> logger) : BaseHandler<IAppDbContext, GetUserRolesByIdHandler>(unitOfWork, mapper, httpContextAccessor, logger), IRequestHandler<GetUserRolesByIdRequest, List<Guid>>
+    public class GetUserRolesByIdHandler(IUnitOfWork<IAppDbContext> unitOfWork, IMapper mapper, ILogger<GetUserRolesByIdHandler> logger) : BaseHandler<IAppDbContext, GetUserRolesByIdHandler>(unitOfWork, mapper, logger), IRequestHandler<GetUserRolesByIdRequest, List<Guid>>
     {
         public async Task<List<Guid>> Handle(GetUserRolesByIdRequest request, CancellationToken cancellationToken)
         {

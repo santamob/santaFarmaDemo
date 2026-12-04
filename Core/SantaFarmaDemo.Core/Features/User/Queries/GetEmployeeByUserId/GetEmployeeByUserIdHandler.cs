@@ -1,12 +1,11 @@
 ﻿using AutoMapper;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using SantaFarma.Architecture.Core.Application.Bases;
 using SantaFarma.Architecture.Core.Application.Interfaces.UnitOfWorks;
 using SantaFarma.Architecture.Core.Domain.Entities;
-using SantaFarmaDemo.Core.Application.DTOs.User;
+using SantaFarmaDemo.Core.Application.Features.User.Dtos;
 using SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeByEmail;
 using SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeLogByEmail;
 using SantaFarmaDemo.Core.Application.Interfaces.Context;
@@ -17,12 +16,11 @@ namespace SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeByUse
     public class GetEmployeeByUserIdHandler(
         IUnitOfWork<ISAPDbContext> unitOfWork,
         IMapper mapper,
-        IHttpContextAccessor httpContextAccessor,
         ILogger<GetEmployeeByUserIdHandler> logger,
         UserManager<AppUser> userManager,
-        IMediator mediator) : BaseHandler<ISAPDbContext, GetEmployeeByUserIdHandler>(unitOfWork, mapper, httpContextAccessor, logger), IRequestHandler<GetEmployeeByUserIdRequest, UserDto>
+        IMediator mediator) : BaseHandler<ISAPDbContext, GetEmployeeByUserIdHandler>(unitOfWork, mapper, logger), IRequestHandler<GetEmployeeByUserIdRequest, GetEmployeeByUserIdResponse>
     {
-        public async Task<UserDto> Handle(GetEmployeeByUserIdRequest request, CancellationToken cancellationToken)
+        public async Task<GetEmployeeByUserIdResponse> Handle(GetEmployeeByUserIdRequest request, CancellationToken cancellationToken)
         {
             UserDto userDto = new UserDto();
             AppUser appUser = await userManager.FindByIdAsync(request.Id.ToString());
@@ -60,7 +58,7 @@ namespace SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeByUse
                     }
                 }
             }
-            return userDto;
+            return mapper.Map<GetEmployeeByUserIdResponse>(userDto);
         }
     }
 

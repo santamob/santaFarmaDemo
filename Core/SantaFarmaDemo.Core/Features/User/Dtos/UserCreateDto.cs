@@ -1,11 +1,10 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using SantaFarma.Architecture.Core.Domain.Entities;
 
-namespace SantaFarmaDemo.Core.Application.DTOs.User
+namespace SantaFarmaDemo.Core.Application.Features.User.Dtos
 {
-    public class UserAddDto
+    public class UserCreateDto
     {
-        public Guid Id { get; set; }
         public int RegistrationNumber { get; set; }
         public string? FirstName { get; set; }
         public string? LastName { get; set; }
@@ -18,7 +17,6 @@ namespace SantaFarmaDemo.Core.Application.DTOs.User
         public bool RegisterPolicy { get; set; }
         public string? ProfilePhotoUrl { get; set; }
         public bool IsLDAP { get; set; } = true;
-        public Guid RoleId { get; set; }
         public List<IdentityError>? Errors { get; set; }
         public List<AppRole> Roles { get; set; }
         public List<Guid>? SelectedRoles { get; set; }

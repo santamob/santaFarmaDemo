@@ -2,9 +2,9 @@
 using SantaFarma.Architecture.Core.Domain.Entities;
 using SantaFarmaDemo.Core.Application.Interfaces.Localization;
 
-namespace SantaFarmaDemo.Core.Application.Features.Auth.Rules
+namespace SantaFarmaDemo.Core.Application.Features.User.Rules
 {
-    public class AuthRules(ILanguageService languageService) : BaseRules
+    public class CreateUserRules(ILanguageService languageService) : BaseRules
     {
         public Task<RuleResult> UserShouldNotBeExist(AppUser? user)
         {

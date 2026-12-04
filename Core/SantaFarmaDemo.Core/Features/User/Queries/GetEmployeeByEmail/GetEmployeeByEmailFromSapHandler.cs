@@ -12,9 +12,8 @@ namespace SantaFarmaDemo.Core.Application.Features.User.Queries.GetEmployeeByEma
     public class GetEmployeeByEmailFromSapHandler(
         IUnitOfWork<ISAPDbContext> unitOfWork,
         IMapper mapper,
-        IHttpContextAccessor httpContextAccessor,
         ILogger<GetEmployeeByEmailFromSapHandler> logger) :
-        BaseHandler<ISAPDbContext, GetEmployeeByEmailFromSapHandler>(unitOfWork, mapper, httpContextAccessor, logger),
+        BaseHandler<ISAPDbContext, GetEmployeeByEmailFromSapHandler>(unitOfWork, mapper, logger),
         IRequestHandler<GetEmployeeByEmailFromSapRequest, GetEmployeeByEmailFromSapResponse>
     {
         public async Task<GetEmployeeByEmailFromSapResponse> Handle(

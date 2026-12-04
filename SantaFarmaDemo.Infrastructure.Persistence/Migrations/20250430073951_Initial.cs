@@ -31,9 +31,13 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     RegistrationNumber = table.Column<int>(type: "int", nullable: false),
+                    AppUserCreatedId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedIp = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    AppUserModifiedId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    ModifiedIp = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
-                    CreatedIp = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsLDAP = table.Column<bool>(type: "bit", nullable: false),
                     UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
@@ -53,6 +57,18 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AspNetUsers_AspNetUsers_AppUserCreatedId",
+                        column: x => x.AppUserCreatedId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_AspNetUsers_AspNetUsers_AppUserModifiedId",
+                        column: x => x.AppUserModifiedId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -161,6 +177,21 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.InsertData(
+                table: "AspNetRoles",
+                columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
+                values: new object[] { new Guid("55929733-870b-4895-b62b-b9249fa86a06"), "f178743c-827b-47be-b3e8-032fdb2a137a", "Admin", "ADMIN" });
+
+            migrationBuilder.InsertData(
+                table: "AspNetUsers",
+                columns: new[] { "Id", "AccessFailedCount", "AppUserCreatedId", "AppUserModifiedId", "ConcurrencyStamp", "CreatedDate", "CreatedIp", "Email", "EmailConfirmed", "IsActive", "IsLDAP", "LockoutEnabled", "LockoutEnd", "ModifiedDate", "ModifiedIp", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "RegistrationNumber", "SecurityStamp", "TwoFactorEnabled", "UserName" },
+                values: new object[] { new Guid("037ffd4d-e033-4220-b044-c4c6eddad883"), 0, null, null, "8993f624-1e86-4f30-9e5f-0a5276e3257b", new DateTime(2025, 4, 30, 10, 39, 51, 343, DateTimeKind.Local).AddTicks(6816), "::1", "atazegul@santafarma.com.tr", true, true, false, false, null, null, null, "ATAZEGUL@SANTAFARMA.COM.TR", "ATAZEGUL@SANTAFARMA.COM.TR", "AQAAAAIAAYagAAAAEN/iA9Fp3nMXk+j4dwWYb8t3wbJ2z9+raRv8SUWKxvRJMNosbzf+eRRZy2v7RNcbWg==", "", true, 103100, "bdc6d720-6c1f-484e-b09a-21926ce74ec9", false, "atazegul@santafarma.com.tr" });
+
+            migrationBuilder.InsertData(
+                table: "AspNetUserRoles",
+                columns: new[] { "RoleId", "UserId" },
+                values: new object[] { new Guid("55929733-870b-4895-b62b-b9249fa86a06"), new Guid("037ffd4d-e033-4220-b044-c4c6eddad883") });
+
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
                 table: "AspNetRoleClaims",
@@ -192,6 +223,16 @@ namespace SantaFarmaDemo.Infrastructure.Persistence.Migrations
                 name: "EmailIndex",
                 table: "AspNetUsers",
                 column: "NormalizedEmail");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUsers_AppUserCreatedId",
+                table: "AspNetUsers",
+                column: "AppUserCreatedId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUsers_AppUserModifiedId",
+                table: "AspNetUsers",
+                column: "AppUserModifiedId");
 
             migrationBuilder.CreateIndex(
                 name: "UserNameIndex",

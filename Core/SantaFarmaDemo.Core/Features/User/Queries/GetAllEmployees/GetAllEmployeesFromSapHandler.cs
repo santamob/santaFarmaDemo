@@ -16,9 +16,8 @@ namespace SantaFarmaDemo.Core.Application.Features.User.Queries.GetAllEmployees
         public GetAllEmployeesFromSapHandler(
             IUnitOfWork<ISAPDbContext> unitOfWork,
             IMapper mapper,
-            IHttpContextAccessor httpContextAccessor,
             ILogger<GetAllEmployeesFromSapHandler> logger)
-            : base(unitOfWork, mapper, httpContextAccessor, logger)
+            : base(unitOfWork, mapper, logger)
         {
         }
 

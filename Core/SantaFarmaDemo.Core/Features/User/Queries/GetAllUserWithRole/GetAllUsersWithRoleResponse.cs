@@ -17,5 +17,6 @@
         public IList<string> Role { get; set; }
         public bool LockoutEnabled { get; set; }
         public bool IsLDAP { get; set; }
+        public bool IsActive { get; set; }
     }
 }

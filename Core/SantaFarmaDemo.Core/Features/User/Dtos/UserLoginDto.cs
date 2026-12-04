@@ -1,4 +1,4 @@
-﻿namespace SantaFarmaDemo.Core.Application.DTOs.User
+﻿namespace SantaFarmaDemo.Core.Application.Features.User.Dtos
 {
     public class UserLoginDto
     {
